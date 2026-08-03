@@ -1,0 +1,1 @@
+from src.apps.company.admin.admin import CompanyAdmin

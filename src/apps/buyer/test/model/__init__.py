@@ -1,0 +1,1 @@
+from src.apps.buyer.test.model.buyer import TestBuyer

@@ -1,0 +1,32 @@
+# Django
+*.pyc
+__pycache__/
+*.log
+*.pot
+local_settings.py
+db.sqlite3
+media/
+static/
+.env
+
+# Virtual Environment
+venv/
+env/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
+*.db
+*.sqlite3
+
+# Ignore ALL folders at same level (همه پوشه‌های هم‌سطح)
+../*/

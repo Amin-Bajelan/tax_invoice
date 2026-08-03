@@ -1,0 +1,1 @@
+from src.apps.buyer.admin.admin import BuyerAdmin

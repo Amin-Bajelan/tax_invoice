@@ -1,0 +1,1 @@
+from src.apps.company.tests.model.company import TestCompanyModel

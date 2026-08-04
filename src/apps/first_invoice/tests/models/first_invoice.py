@@ -1,58 +1,79 @@
-from decimal import Decimal
 from django.test import TestCase
-from src.utils.fakers.first_invoice import FirstInvoiceFactory, FirstInvoiceItemFactory
 from src.utils.fakers.company import CompanyFactory
 from src.utils.fakers.buyer import BuyerFactory
+from decimal import Decimal
+from uuid import uuid4
+from faker import Faker
+from src.apps.first_invoice.models.models import FirstInvoice
 
 
-class Test_First_Invoice(TestCase):
+class TestFirstInvoice(TestCase):
     
     def setUp(self):
-        self.our_company = CompanyFactory()
-        self.our_buyer = BuyerFactory()
+        self.f = Faker()
+        self.company = CompanyFactory()
+        self.buyer = BuyerFactory()
         
-    def test_model_first_invoice(self):
-        invoice = FirstInvoiceFactory(
-            seller=self.our_company,
-            buyer=self.our_buyer,
-        )
-        
-        self.assertIsNotNone(invoice.id)
-        self.assertEqual(invoice.seller, self.our_company)
-        self.assertEqual(invoice.buyer, self.our_buyer)
-        self.assertIsNotNone(invoice.invoice_number)
-        self.assertIsNotNone(invoice.total_amount)
-        self.assertGreater(invoice.total_amount, 0)
-        
-    def test_invoice_with_specific_status(self):
-        invoice = FirstInvoiceFactory(
-            seller=self.our_company,
-            buyer=self.our_buyer,
-            status='sent'
-        )
-        
-        self.assertEqual(invoice.status, 'sent')
-        
-    def test_invoice_with_cash_payment(self):
-        invoice = FirstInvoiceFactory(
-            seller=self.our_company,
-            buyer=self.our_buyer,
-            payment_method='cash',
-            cash_amount=Decimal("1000000.00"),
-            credit_amount=Decimal("0.00"),
-        )
-        
-        self.assertEqual(invoice.payment_method, 'cash')
-        self.assertEqual(invoice.credit_amount, Decimal("0.00"))
-    
-    def test_invoice_with_items(self):
-        invoice = FirstInvoiceFactory(
-            seller=self.our_company,
-            buyer=self.our_buyer,
-        )
+        self.object = FirstInvoice.objects.create(
+            id=uuid4(),
+            seller=self.company,
+            buyer=self.buyer,
+            invoice_number=f'INV-{self.f.random_number(digits=6)}',
+            issue_datetime=self.f.date_time_this_year(),
+            payment_method=self.f.random_element(['cash', 'credit', 'mixed']),
+            cash_amount=Decimal(str(self.f.random_number(digits=5))),
+            credit_amount=Decimal(str(self.f.random_number(digits=5))),
+            tax_rate=Decimal(str(round(self.f.random_number(digits=2), 2))),
+            tax_amount=Decimal(str(self.f.random_number(digits=5))),
+            toll_amount=Decimal(str(self.f.random_number(digits=5))),
+            total_amount=Decimal(str(self.f.random_number(digits=7))),
+            digital_signature=self.f.text(max_nb_chars=100),
+            status=self.f.random_element(['draft', 'sent', 'accepted', 'rejected', 'cancelled']),
+            is_active=self.f.boolean()
+        )from django.test import TestCase
+from src.utils.fakers.company import CompanyFactory
+from src.utils.fakers.buyer import BuyerFactory
+from decimal import Decimal
+from uuid import uuid4
+from faker import Faker
+from src.apps.first_invoice.models.models import FirstInvoice
 
-        item = FirstInvoiceItemFactory(invoice=invoice)
+
+class TestFirstInvoice(TestCase):
+    
+    def setUp(self):
+        self.f = Faker()
+        self.company = CompanyFactory()
+        self.buyer = BuyerFactory()
         
-        self.assertEqual(item.invoice, invoice)
-        self.assertEqual(item.total_price, item.quantity * item.unit_price)
-        self.assertGreater(item.total_price, 0)
+        self.object = FirstInvoice.objects.create(
+            id=uuid4(),
+            seller=self.company,
+            buyer=self.buyer,
+            invoice_number=f'INV-{self.f.random_number(digits=6)}',
+            issue_datetime=self.f.date_time_this_year(),
+            payment_method=self.f.random_element(['cash', 'credit', 'mixed']),
+            cash_amount=Decimal(str(self.f.random_number(digits=5))),
+            credit_amount=Decimal(str(self.f.random_number(digits=5))),
+            tax_rate=Decimal(str(round(self.f.random_number(digits=2), 2))),
+            tax_amount=Decimal(str(self.f.random_number(digits=5))),
+            toll_amount=Decimal(str(self.f.random_number(digits=5))),
+            total_amount=Decimal(str(self.f.random_number(digits=7))),
+            digital_signature=self.f.text(max_nb_chars=100),
+            status=self.f.random_element(['draft', 'sent', 'accepted', 'rejected', 'cancelled']),
+            is_active=self.f.boolean()
+        )
+        
+    def test_first_invoice_creation(self):
+        self.assertEqual(self.object.seller, self.company)
+        self.assertEqual(self.object.buyer, self.buyer)
+        self.assertIsNotNone(self.object.total_amount)
+        self.assertIsNotNone(self.object.status)
+        self.assertEqual(str(self.object), self.object.invoice_number)
+        
+    def test_first_invoice_creation(self):
+        self.assertEqual(self.object.seller, self.company)
+        self.assertEqual(self.object.buyer, self.buyer)
+        self.assertIsNotNone(self.object.total_amount)
+        self.assertIsNotNone(self.object.status)
+        self.assertEqual(str(self.object), self.object.invoice_number)

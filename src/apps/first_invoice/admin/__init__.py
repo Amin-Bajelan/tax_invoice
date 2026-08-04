@@ -1,2 +1,2 @@
 from src.apps.first_invoice.admin.first_invoice import FirstInvoiceAdmin
-from src.apps.first_invoice.admin.first_invoice_item import FirstInvoiceItemAdmin
+

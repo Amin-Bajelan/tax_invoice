@@ -1,0 +1,1 @@
+from src.apps.invoice_item.tests.models.invoice_item import TestInvoiceItem

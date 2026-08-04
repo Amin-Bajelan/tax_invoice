@@ -36,7 +36,7 @@ class FirstInvoice(models.Model):
     # Seller company
     seller = models.ForeignKey(
         "companies.Company",
-        on_delete=models.CASCADE,
+        on_delete=models.PROTECT,
         related_name="first_invoices",
         verbose_name="seller company"
     )
@@ -102,6 +102,9 @@ class FirstInvoice(models.Model):
         max_digits=15,
         decimal_places=2,
         default=0,
+        validators=[
+            MinValueValidator(0)
+        ],
         verbose_name="tax amount"
     )
 
@@ -110,6 +113,9 @@ class FirstInvoice(models.Model):
         max_digits=15,
         decimal_places=2,
         default=0,
+        validators=[
+            MinValueValidator(0)
+        ],
         verbose_name="toll amount"
     )
 
@@ -136,11 +142,13 @@ class FirstInvoice(models.Model):
         verbose_name="invoice status"
     )
 
+    # Soft delete
     is_active = models.BooleanField(
         default=True,
         verbose_name="active"
     )
 
+    # Timestamps
     created_at = models.DateTimeField(
         auto_now_add=True
     )
@@ -170,10 +178,10 @@ class FirstInvoice(models.Model):
                 fields=["buyer"]
             ),
             models.Index(
-                fields=["invoice_number"]
+                fields=["status"]
             ),
             models.Index(
-                fields=["status"]
+                fields=["issue_datetime"]
             ),
         ]
 

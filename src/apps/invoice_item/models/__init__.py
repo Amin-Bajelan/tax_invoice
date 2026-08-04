@@ -1,0 +1,1 @@
+from src.apps.invoice_item.models.models import InvoiceItem

@@ -1,0 +1,1 @@
+from src.apps.first_invoice.selector.get_first_invoice import get_first_invoice_by_id

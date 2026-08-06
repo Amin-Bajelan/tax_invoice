@@ -186,6 +186,7 @@ DJANGO_APPS = (
     "src.apps.buyer",
     "src.apps.first_invoice",
     "src.apps.second_invoice",
+    "src.apps.invoice_item",
 )
 
 THIRD_PARTY_APPS = ("rest_framework",)

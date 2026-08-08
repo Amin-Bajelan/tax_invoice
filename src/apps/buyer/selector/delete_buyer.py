@@ -1,14 +1,16 @@
-from src.apps.buyer.models.models import Buyer
 from typing import Union
+from uuid import UUID
+
 from django.core.exceptions import ValidationError
 from django.utils.translation import gettext_lazy as _
-from uuid import UUID
+
+from src.apps.buyer.models.models import Buyer
 
 
 def delete_buyer_by_id(buyer_id: Union[str, UUID]) -> bool:
     """
-    Permanently delete a buyer by ID (HARD DELETE)
-    
+    Permanently delete a buyer by ID (HARD DELETE).
+
     Warning: This action cannot be undone!
     """
     if isinstance(buyer_id, str):
@@ -18,12 +20,13 @@ def delete_buyer_by_id(buyer_id: Union[str, UUID]) -> bool:
             raise ValidationError(
                 _("Invalid UUID format: %(value)s"),
                 params={"value": buyer_id},
-                code="invalid_uuid"
+                code="invalid_uuid",
             )
-    
+
     try:
         buyer = Buyer.objects.get(id=buyer_id)
-        buyer.delete() 
+        buyer.delete()
         return True
     except Buyer.DoesNotExist:
         return False
+

@@ -1,1 +1,2 @@
 from src.apps.first_invoice.selector.get_first_invoice import get_first_invoice_by_id
+from src.apps.first_invoice.selector.delete_first_invoice import delete_first_invoice

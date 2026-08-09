@@ -13,11 +13,7 @@ def get_invoice_item_by_id(invoice_item_id: Union[str, UUID]) -> Optional[Invoic
         try:
             invoice_item_id = UUID(invoice_item_id)
         except ValueError:
-            raise ValidationError(
-                _("Invalid UUID format: %(value)s"),
-                params={"value": invoice_item_id},
-                code="invalid_uuid"
-            )
+            return None
     
     # Get with optimization
     try:

@@ -1,0 +1,1 @@
+from src.apps.third_invoice.models.models import ThirdInvoice

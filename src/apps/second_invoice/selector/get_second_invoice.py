@@ -15,13 +15,7 @@ def get_second_invoice_by_id(second_invoice_id: Union[str, UUID]) -> Optional[Se
             second_invoice_id = UUID(second_invoice_id)
 
         except ValueError:
-            raise ValidationError(
-                _("Invalid UUID format: %(value)s"),
-                params={
-                    "value": second_invoice_id
-                },
-                code="invalid_uuid"
-            )
+            return None
 
 
     try:

@@ -14,11 +14,7 @@ def get_first_invoice_by_id(invoice_id: Union[str, UUID]) -> Optional[FirstInvoi
         try:
             invoice_id = UUID(invoice_id)
         except ValueError:
-            raise ValidationError(
-                _("Invalid UUID format: %(value)s"),
-                params={"value": invoice_id},
-                code="invalid_uuid"
-            )
+            return None
     
     # Get with optimization (select_related for foreign keys)
     try:

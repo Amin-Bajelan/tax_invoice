@@ -15,11 +15,7 @@ def delete_first_invoice(first_invoice_id: Union[str, UUID]) -> bool:
         try:
             first_invoice_id = UUID(first_invoice_id)
         except ValueError:
-            raise ValidationError(
-                _("Invalid UUID format: %(value)s"),
-                params={"value": first_invoice_id},
-                code="invalid_uuid",
-            )
+            return False
 
     try:
         first_invoice = FirstInvoice.objects.get(id=first_invoice_id)

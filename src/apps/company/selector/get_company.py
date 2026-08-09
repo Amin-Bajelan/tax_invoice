@@ -15,13 +15,7 @@ def get_company_by_id(company_id: Union[str, UUID]) -> Optional[Company]:
             company_id = UUID(company_id)
 
         except ValueError:
-            raise ValidationError(
-                _("Invalid UUID format: %(value)s"),
-                params={
-                    "value": company_id
-                },
-                code="invalid_uuid"
-            )
+            return None
 
 
     try:
@@ -32,3 +26,16 @@ def get_company_by_id(company_id: Union[str, UUID]) -> Optional[Company]:
 
     except Company.DoesNotExist:
         return None
+    
+
+def get_user_companys_by_id(user_id: Union[str, UUID]) -> Optional[Company]:
+
+    return Company.objects.only(
+        "id",
+        "company_name",
+        "national_id",
+        "economic_code",
+        "address",
+        "phone",
+        "postal_code",
+    ).filter(owner_id=user_id).first()  

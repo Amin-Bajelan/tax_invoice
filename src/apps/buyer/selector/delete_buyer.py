@@ -17,11 +17,7 @@ def delete_buyer_by_id(buyer_id: Union[str, UUID]) -> bool:
         try:
             buyer_id = UUID(buyer_id)
         except ValueError:
-            raise ValidationError(
-                _("Invalid UUID format: %(value)s"),
-                params={"value": buyer_id},
-                code="invalid_uuid",
-            )
+            return False
 
     try:
         buyer = Buyer.objects.get(id=buyer_id)

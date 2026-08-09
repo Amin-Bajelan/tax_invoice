@@ -12,11 +12,7 @@ def delete_company(company_id: Union[str, UUID]) -> bool:
         try:
             company_id = UUID(company_id)
         except ValueError:
-            raise ValidationError(
-                _("Invalid UUID format: %(value)s"),
-                params={"value": company_id},
-                code="invalid_uuid",
-            )
+            return False
 
     try:
         company = Company.objects.get(id=company_id)

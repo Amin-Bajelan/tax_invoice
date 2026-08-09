@@ -13,22 +13,13 @@ def get_buyer_by_id(buyer_id: Union[str, UUID]) -> Optional[Buyer]:
     if isinstance(buyer_id, str):
         try:
             buyer_id = UUID(buyer_id)
-
         except ValueError:
-            raise ValidationError(
-                _("Invalid UUID format: %(value)s"),
-                params={
-                    "value": buyer_id
-                },
-                code="invalid_uuid"
-            )
-
+            return None
 
     try:
         return Buyer.objects.get(
             id=buyer_id,
             is_active=True
         )
-
     except Buyer.DoesNotExist:
         return None

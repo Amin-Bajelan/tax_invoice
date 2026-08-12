@@ -33,7 +33,7 @@ def get_list_first_invoice_by_owner_id(user_id: Union[str, UUID]) -> List[FirstI
         try:
             user_id = UUID(user_id)
         except ValueError:
-            return []
+            return None
     
     try:
         return list(
@@ -46,4 +46,4 @@ def get_list_first_invoice_by_owner_id(user_id: Union[str, UUID]) -> List[FirstI
             ).order_by('-created_at')
         )
     except FirstInvoice.DoesNotExist:
-        return []
+        return None

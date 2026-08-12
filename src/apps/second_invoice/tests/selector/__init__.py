@@ -1,0 +1,2 @@
+from src.apps.second_invoice.tests.selector.get_second_invoice import TestSecondInvoiceSelectors
+from src.apps.second_invoice.tests.selector.delete_second_invoice import TestDeleteSecondInvoice

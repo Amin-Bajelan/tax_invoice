@@ -17,7 +17,7 @@ def update_company_service(id, data):
     
     company = get_object_or_404(Company, id=id)
     
-    error_dict = SerializerErrors.Company.errors  # یا CreateCompany
+    error_dict = SerializerErrors.Company.errors  
     serializer = WriteCompanySerializer(
         instance=company,
         data=data,

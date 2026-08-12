@@ -1,6 +1,6 @@
 from src.apps.buyer.models.models import Buyer
 
-from typing import Union, Optional
+from typing import Union, Optional, List
 from uuid import UUID
 
 from django.core.exceptions import ValidationError
@@ -23,3 +23,20 @@ def get_buyer_by_id(buyer_id: Union[str, UUID]) -> Optional[Buyer]:
         )
     except Buyer.DoesNotExist:
         return None
+    
+    
+def get_list_buyers_by_company_id(company_id: Union[str, UUID]) -> Optional[List[Buyer]]:
+
+    if isinstance(company_id, str):
+        try:
+            company_id = UUID(company_id)
+        except ValueError:
+            return None
+
+    try:
+        return list(Buyer.objects.filter(
+            company_id=company_id,
+            is_active=True
+        ))
+    except Exception:
+        return None 

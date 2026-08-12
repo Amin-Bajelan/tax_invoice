@@ -20,30 +20,24 @@ class WriteBuyerSerializer(serializers.ModelSerializer):
             "phone",
             "postal_code",
         )
-    
-    def validate_national_id(self, value):
-        if value and len(value) != 11:
-            raise serializers.ValidationError("National ID must be exactly 11 digits.")
-        if value and not value.isdigit():
-            raise serializers.ValidationError("National ID must contain only digits.")
-        return value
-    
-    def validate_economic_code(self, value):
-        if value and len(value) != 12:
-            raise serializers.ValidationError("Economic code must be exactly 12 digits.")
-        if value and not value.isdigit():
-            raise serializers.ValidationError("Economic code must contain only digits.")
-        return value
+        extra_kwargs = {
+            'national_id': {'required': False, 'allow_null': True},
+            'economic_code': {'required': False, 'allow_null': True},
+            'phone': {'required': False, 'allow_null': True},
+        }
     
     def validate_phone(self, value):
         if value:
             cleaned = ''.join(filter(str.isdigit, value))
-            if len(cleaned) < 10:
-                raise serializers.ValidationError("Phone number must be at least 10 digits.")
+            if len(cleaned) < 10 or len(cleaned) > 11:
+                raise serializers.ValidationError(
+                    "Phone number must be between 10 and 11 digits."
+                )
             return cleaned
         return value
     
     def validate(self, data):
+        # Check unique constraint for national_id per company
         if data.get('national_id') and data.get('company'):
             if Buyer.objects.filter(
                 company=data['company'],
@@ -71,22 +65,28 @@ class EditBuyerSerializer(serializers.ModelSerializer):
             "postal_code",
             "is_active",
         )
-    
-    def validate_national_id(self, value):
-        if value and len(value) != 11:
-            raise serializers.ValidationError("National ID must be exactly 11 digits.")
-        return value
+        extra_kwargs = {
+            'national_id': {'required': False, 'allow_null': True},
+            'economic_code': {'required': False, 'allow_null': True},
+            'phone': {'required': False, 'allow_null': True},
+        }
     
     def validate_phone(self, value):
         if value:
             cleaned = ''.join(filter(str.isdigit, value))
-            if len(cleaned) < 10:
-                raise serializers.ValidationError("Phone number must be at least 10 digits.")
+            if len(cleaned) < 10 or len(cleaned) > 11:
+                raise serializers.ValidationError(
+                    "Phone number must be between 10 and 11 digits."
+                )
             return cleaned
         return value
     
     def validate(self, data):
         instance = self.instance
+        if not instance:
+            return data
+            
+        # Check unique constraint for national_id per company (excluding current instance)
         if data.get('national_id') and instance.company:
             if Buyer.objects.filter(
                 company=instance.company,
@@ -103,7 +103,10 @@ class BuyerSerializer(serializers.ModelSerializer):
     Serializer for READ - Displaying buyer information
     """
     
-    company_name = serializers.CharField(source='company.company_name', read_only=True)
+    company_name = serializers.CharField(
+        source='company.company_name', 
+        read_only=True
+    )
     
     class Meta:
         model = Buyer
@@ -121,3 +124,4 @@ class BuyerSerializer(serializers.ModelSerializer):
             "created_at",
             "updated_at",
         )
+        read_only_fields = ("id", "created_at", "updated_at")

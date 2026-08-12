@@ -70,9 +70,12 @@ class Buyer(models.Model):
     )
 
     is_active = models.BooleanField(
-        default=True,
-        verbose_name="active"
-    )
+    default=True,
+    verbose_name="active"
+)
+
+    created_at = models.DateTimeField(auto_now_add=True) 
+    updated_at = models.DateTimeField(auto_now=True)     
 
     class Meta:
         db_table = 'buyers'

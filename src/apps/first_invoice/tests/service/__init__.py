@@ -1,0 +1,4 @@
+from src.apps.first_invoice.tests.service.get_first_invoice_service import TestFirstInvoiceServices
+from src.apps.first_invoice.tests.service.delete_first_invoice_service import TestDeleteFirstInvoiceService
+from src.apps.first_invoice.tests.service.update_first_invoice_service import TestUpdateFirstInvoiceService
+from src.apps.first_invoice.tests.service.create_first_invoice_service import TestCreateFirstInvoiceService

@@ -1,3 +1,10 @@
 from src.api.url_patterns_v0_0_0.website import website_urlpatterns
 from src.api.url_patterns_v0_0_0.openapi import openapi_urlpatterns
 from src.api.url_patterns_v0_0_0.authentication import authentication_urlpatterns
+
+from src.api.url_patterns_v0_0_0.buyer import buyer_urlpatterns
+from src.api.url_patterns_v0_0_0.company import company_urlpatterns
+from src.api.url_patterns_v0_0_0.invoice_item import invoice_item_urlpatterns
+from src.api.url_patterns_v0_0_0.first_invoice import first_invoice_urlpatterns
+from src.api.url_patterns_v0_0_0.second_invoice import second_invoice_urlpatterns
+from src.api.url_patterns_v0_0_0.third_invoice import third_invoice_urlpatterns

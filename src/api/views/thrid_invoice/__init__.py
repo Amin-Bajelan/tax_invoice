@@ -1,0 +1,8 @@
+from src.api.views.thrid_invoice.get_third_invoice import GetThirdInvoiceAPIView
+from src.api.views.thrid_invoice.get_list_third_invoice import GetThirdInvoiceListAPIView
+from src.api.views.thrid_invoice.delete_third_invoice import DeleteThirdInvoiceAPIView
+from src.api.views.thrid_invoice.update_third_invoice import UpdateThirdInvoiceAPIView
+from src.api.views.thrid_invoice.create_third_invoice import CreateThirdInvoiceAPIView
+
+class ThirdInvoiceAPIView(GetThirdInvoiceAPIView, DeleteThirdInvoiceAPIView, UpdateThirdInvoiceAPIView):
+    pass

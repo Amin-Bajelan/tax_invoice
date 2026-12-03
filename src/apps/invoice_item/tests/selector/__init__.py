@@ -1,0 +1,2 @@
+from src.apps.invoice_item.tests.selector.get_invoice_item_selector import TestGetInvoiceItemSelectors
+from src.apps.invoice_item.tests.selector.delete_invoice_item_selector import TestDeleteInvoiceItemSelectors

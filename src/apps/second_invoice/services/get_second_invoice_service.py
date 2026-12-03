@@ -7,7 +7,7 @@ from typing import Union, Optional, List, Dict, Any
 from uuid import UUID
 
 
-def get_second_invoice_by_id_service(second_invoice_id: UUID) -> Optional[Dict[str, Any]]:
+def get_second_invoice_by_id(second_invoice_id: UUID) -> Optional[Dict[str, Any]]:
     
     second_invoice = get_second_invoice_by_id(invoice_id=second_invoice_id)
     if not second_invoice:

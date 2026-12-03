@@ -1,0 +1,8 @@
+from src.api.views.first_invoice.get_first_invoice import GetFirstInvoiceAPIView
+from src.api.views.first_invoice.get_list_first_invoice import GetFirstInvoiceListAPIView
+from src.api.views.first_invoice.create_first_invoice import CreateFirstInvoiceAPIView
+from src.api.views.first_invoice.update_first_invoice import UpdateFirstInvoiceAPIView
+from src.api.views.first_invoice.delete_first_invoice import DeleteFirstInvoiceAPIView
+
+class FirstInvoiceAPIView(GetFirstInvoiceAPIView, DeleteFirstInvoiceAPIView, UpdateFirstInvoiceAPIView):
+    pass

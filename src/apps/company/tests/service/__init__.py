@@ -1,0 +1,4 @@
+from src.apps.company.tests.service.get_company_service import TestCompanyServices
+from src.apps.company.tests.service.delete_company_service import TestDeleteCompanyService
+from src.apps.company.tests.service.update_company_service import TestUpdateCompanyService
+from src.apps.company.tests.service.update_company_service import TestUpdateCompanyService

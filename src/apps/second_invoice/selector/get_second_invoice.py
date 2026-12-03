@@ -3,7 +3,7 @@ from src.apps.second_invoice.models.models import SecondInvoice
 from django.core.exceptions import ValidationError
 from django.utils.translation import gettext_lazy as _
 
-from typing import Union, Optional
+from typing import Union, Optional, List
 from uuid import UUID
 
 

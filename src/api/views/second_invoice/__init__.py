@@ -1,0 +1,8 @@
+from src.api.views.second_invoice.get_second_invoice import GetSecondInvoiceAPIView
+from src.api.views.second_invoice.get_list_second_invoice import GetSecondInvoiceListAPIView
+from src.api.views.second_invoice.delete_second_invoice import DeleteSecondInvoiceAPIView
+from src.api.views.second_invoice.update_second_invoice import UpdateSecondInvoiceAPIView
+from src.api.views.second_invoice.create_second_invoice import CreateSecondInvoiceAPIView
+
+class SecondInvoiceAPIView(GetSecondInvoiceAPIView, DeleteSecondInvoiceAPIView, UpdateSecondInvoiceAPIView):
+    pass

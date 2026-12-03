@@ -1,0 +1,4 @@
+from src.apps.third_invoice.tests.service.get_third_invoice_service import TestThirdInvoiceServices
+from src.apps.third_invoice.tests.service.delete_third_invoce_service import TestDeleteThirdInvoiceService
+from src.apps.third_invoice.tests.service.update_third_invoice_service import TestUpdateThirdInvoiceService
+from src.apps.third_invoice.tests.service.create_third_invoice_service import TestCreateThirdInvoiceService

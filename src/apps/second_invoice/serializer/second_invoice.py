@@ -4,7 +4,7 @@ from rest_framework import serializers
 from django.utils import timezone
 from decimal import Decimal
 
-from .models import SecondInvoice
+from src.apps.second_invoice.models.models import SecondInvoice
 
 
 class SecondInvoiceGetSerializer(serializers.ModelSerializer):

@@ -7,7 +7,7 @@ from uuid import UUID
 
 def delete_first_invoice(first_invoice_id: Union[str, UUID]) -> bool:
     """
-    Permanently delete a first invoice by ID (HARD DELETE).
+    Soft-delete a first invoice by setting is_active=False.
 
     Warning: This action cannot be undone!
     """
@@ -18,8 +18,9 @@ def delete_first_invoice(first_invoice_id: Union[str, UUID]) -> bool:
             return False
 
     try:
-        first_invoice = FirstInvoice.objects.get(id=first_invoice_id)
-        first_invoice.delete()
+        first_invoice = FirstInvoice.objects.get(is_active=True, id=first_invoice_id)
+        first_invoice.is_active = False
+        first_invoice.save(update_fields=["is_active", "updated_at"])
         return True
     except FirstInvoice.DoesNotExist:
         return False

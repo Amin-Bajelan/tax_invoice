@@ -1,7 +1,8 @@
-from src.apps.company.serializers import WriteCompanySerializer, CompanySerializer
+from src.apps.company.serializers.company import EditCompanySerializer, CompanySerializer
 from src.static import SerializerErrors
 from src.apps.company.models import Company
 from django.shortcuts import get_object_or_404
+from django.utils.translation import gettext_lazy as _
 
 
 def update_company_service(id, data):
@@ -15,10 +16,10 @@ def update_company_service(id, data):
     updated = False
     company_data = None
     
-    company = get_object_or_404(Company, id=id)
+    company = get_object_or_404(Company, id=id, is_active=True)
     
     error_dict = SerializerErrors.Company.errors  
-    serializer = WriteCompanySerializer(
+    serializer = EditCompanySerializer(
         instance=company,
         data=data,
         partial=True, 

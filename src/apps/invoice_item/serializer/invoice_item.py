@@ -57,6 +57,7 @@ class InvoiceItemPostSerializer(serializers.ModelSerializer):
             'unit_price',
             'total_price',
         ]
+        read_only_fields = ('total_price',)
     
     def validate(self, data):
         """
@@ -78,17 +79,8 @@ class InvoiceItemPostSerializer(serializers.ModelSerializer):
         # Validate total price
         quantity = data.get('quantity', Decimal('0'))
         unit_price = data.get('unit_price', Decimal('0'))
-        total_price = data.get('total_price')
-        
         expected_total = quantity * unit_price
-        
-        if total_price is not None:
-            if abs(total_price - expected_total) > Decimal('0.01'):
-                raise serializers.ValidationError({
-                    'total_price': f'Total price should be {expected_total}'
-                })
-        else:
-            data['total_price'] = expected_total
+        data['total_price'] = expected_total
         
         return data
     
@@ -120,8 +112,8 @@ class InvoiceItemUpdateSerializer(serializers.ModelSerializer):
             'quantity',
             'unit',
             'unit_price',
-            'total_price',
         ]
+        read_only_fields = ('total_price',)
     
     def validate(self, data):
         """
@@ -131,14 +123,14 @@ class InvoiceItemUpdateSerializer(serializers.ModelSerializer):
         
         # Check if invoice is locked for editing
         if instance.first_invoice:
-            if instance.first_invoice.status in ['sent', 'accepted']:
+            if instance.first_invoice.status != 'draft':
                 raise serializers.ValidationError(
                     'Cannot update item. Invoice is already sent or accepted'
                 )
         
         if instance.second_invoice:
             if hasattr(instance.second_invoice, 'status'):
-                if instance.second_invoice.status in ['sent', 'accepted']:
+                if instance.second_invoice.status != 'draft':
                     raise serializers.ValidationError(
                         'Cannot update item. Invoice is already sent or accepted'
                     )
@@ -146,18 +138,9 @@ class InvoiceItemUpdateSerializer(serializers.ModelSerializer):
         # Recalculate total price
         quantity = data.get('quantity', instance.quantity)
         unit_price = data.get('unit_price', instance.unit_price)
-        total_price = data.get('total_price')
-        
         expected_total = quantity * unit_price
-        
-        if total_price is not None:
-            if abs(total_price - expected_total) > Decimal('0.01'):
-                raise serializers.ValidationError({
-                    'total_price': f'Total price should be {expected_total}'
-                })
-        else:
-            data['total_price'] = expected_total
-        
+        data['total_price'] = expected_total
+
         return data
     
     def validate_quantity(self, value):
@@ -169,3 +152,8 @@ class InvoiceItemUpdateSerializer(serializers.ModelSerializer):
         if value <= 0:
             raise serializers.ValidationError('Unit price must be greater than zero')
         return value
+
+# Service-layer aliases used by the API and service modules.
+InvoiceItemSerializer = InvoiceItemGetSerializer
+WriteInvoiceItemSerializer = InvoiceItemPostSerializer
+EditInvoiceItemSerializer = InvoiceItemUpdateSerializer

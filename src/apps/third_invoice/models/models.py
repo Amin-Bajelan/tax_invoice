@@ -30,7 +30,7 @@ class ThirdInvoice(models.Model):
 
     # Seller company
     seller = models.ForeignKey(
-        "companies.Company",
+        "company.Company",
         on_delete=models.PROTECT,
         related_name="third_invoices",
         verbose_name="seller company"

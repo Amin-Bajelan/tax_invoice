@@ -1,5 +1,5 @@
 from rest_framework import status
-from rest_framework.permissions import IsAuthenticated
+from src.api.views.permissions import IsThirdInvoiceOwner
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -10,10 +10,11 @@ from src.utils.exceptions import BadRequestException
 
 
 class CreateThirdInvoiceAPIView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsThirdInvoiceOwner]
 
     def post(self, request, *args, **kwargs):
         data = request.data.copy()
+
 
         created, third_invoice, errs = create_third_invoice_service(
             data=data,
@@ -22,7 +23,7 @@ class CreateThirdInvoiceAPIView(APIView):
         if errs:
             raise BadRequestException(
                 message=errs.get("errors"),
-                error_type=errs.get("error_type"),
+                error_type=errs.get("error_types"),
             )
 
         return Response(

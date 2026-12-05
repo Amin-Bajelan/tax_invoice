@@ -1,5 +1,5 @@
 from rest_framework import status
-from rest_framework.permissions import IsAuthenticated
+from src.api.views.permissions import IsCompanyOwner
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -13,7 +13,7 @@ class GetCompanyListAPIView(APIView):
     Get companies of authenticated user
     """
 
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsCompanyOwner]
 
     def get(self, request, *args, **kwargs):
         user_id = request.user.id

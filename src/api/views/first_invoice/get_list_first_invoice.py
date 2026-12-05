@@ -1,5 +1,5 @@
 from rest_framework import status
-from rest_framework.permissions import IsAuthenticated
+from src.api.views.permissions import IsFirstInvoiceOwner
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -9,7 +9,7 @@ from src.apps.first_invoice.services.get_first_invoice import (
 
 
 class GetFirstInvoiceListAPIView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsFirstInvoiceOwner]
 
     def get(self, request, *args, **kwargs):
         user_id = request.user.id

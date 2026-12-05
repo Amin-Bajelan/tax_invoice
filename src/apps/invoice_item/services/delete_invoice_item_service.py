@@ -6,5 +6,5 @@ from uuid import UUID
 
 
 def delete_invoice_item_service(item_id: UUID) -> Optional[bool]:
-    deleted = delete_invoice_item(item_id=item_id)
+    deleted = delete_invoice_item(invoice_item_id=item_id)
     return deleted

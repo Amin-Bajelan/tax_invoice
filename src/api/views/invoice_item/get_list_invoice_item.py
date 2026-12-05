@@ -1,5 +1,5 @@
 from rest_framework import status
-from rest_framework.permissions import IsAuthenticated
+from src.api.views.permissions import IsInvoiceItemOwner
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -9,7 +9,7 @@ from src.apps.invoice_item.services.get_invoice_item_service import (
 
 
 class GetInvoiceItemListAPIView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsInvoiceItemOwner]
 
     def get(self, request, *args, **kwargs):
         user_id = request.user.id

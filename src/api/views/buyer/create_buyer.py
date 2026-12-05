@@ -1,5 +1,5 @@
 from rest_framework import status
-from rest_framework.permissions import IsAuthenticated
+from src.api.views.permissions import IsBuyerOwner
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -8,7 +8,7 @@ from src.utils.exceptions import BadRequestException
 
 
 class CreateBuyerAPIView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsBuyerOwner]
 
     def post(self, *args, **kwargs):
         data = self.request.data
@@ -20,7 +20,7 @@ class CreateBuyerAPIView(APIView):
         if errs:
             raise BadRequestException(
                 message=errs.get("errors"),
-                error_type=errs.get("error_type"),
+                error_type=errs.get("error_types"),
             )
 
         return Response(

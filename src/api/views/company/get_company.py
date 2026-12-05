@@ -1,6 +1,6 @@
 from django.utils.translation import gettext_lazy as _
 from rest_framework import status
-from rest_framework.permissions import IsAuthenticated
+from src.api.views.permissions import IsCompanyOwner
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -14,10 +14,11 @@ class GetCompanyAPIView(APIView):
     Get specific company by id
     """
 
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsCompanyOwner]
 
     def get(self, request, *args, **kwargs):
         company_id = kwargs.get("id")
+
 
         company = get_company_by_id_service(company_id)
 

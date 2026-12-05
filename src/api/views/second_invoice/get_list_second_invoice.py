@@ -1,5 +1,5 @@
 from rest_framework import status
-from rest_framework.permissions import IsAuthenticated
+from src.api.views.permissions import IsSecondInvoiceOwner
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -9,7 +9,7 @@ from src.apps.second_invoice.services.get_second_invoice_service import (
 
 
 class GetSecondInvoiceListAPIView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsSecondInvoiceOwner]
 
     def get(self, request, *args, **kwargs):
         user_id = request.user.id

@@ -54,13 +54,13 @@ class EditCompanySerializer(serializers.ModelSerializer):
         )
     
     def validate_national_id(self, value):
-        if value and len(value) != 11:
-            raise serializers.ValidationError("National ID must be exactly 11 digits.")
+        if not value.isdigit() or len(value) != 11:
+            raise serializers.ValidationError("National ID must contain exactly 11 digits.")
         return value
-    
+
     def validate_economic_code(self, value):
-        if value and len(value) != 12:
-            raise serializers.ValidationError("Economic code must be exactly 12 digits.")
+        if not value.isdigit() or len(value) != 12:
+            raise serializers.ValidationError("Economic code must contain exactly 12 digits.")
         return value
 
 

@@ -13,7 +13,7 @@ class SecondInvoiceGetSerializer(serializers.ModelSerializer):
     """
     
     seller_name = serializers.CharField(
-        source='seller.name',
+        source='seller.company_name',
         read_only=True
     )
     buyer_name = serializers.CharField(
@@ -79,6 +79,11 @@ class SecondInvoicePostSerializer(serializers.ModelSerializer):
         """
         Validate invoice data
         """
+        seller = data.get('seller')
+        buyer = data.get('buyer')
+        if seller and buyer and buyer.company_id != seller.id:
+            raise serializers.ValidationError({'buyer': 'Buyer must belong to the seller company.'})
+
         # Validate issue datetime is not in future
         issue_datetime = data.get('issue_datetime')
         if issue_datetime and issue_datetime > timezone.now():
@@ -157,11 +162,19 @@ class SecondInvoiceUpdateSerializer(serializers.ModelSerializer):
         instance = self.instance
         
         # Check if invoice can be updated
-        if instance.status in ['sent', 'accepted']:
+        if instance.status in ['accepted', 'cancelled']:
             raise serializers.ValidationError(
                 f'Cannot update invoice with status "{instance.status}"'
             )
+        if instance.status == 'sent' and set(data) - {'status'}:
+            raise serializers.ValidationError(
+                'A sent invoice can only change its status.'
+            )
         
+        buyer = data.get('buyer')
+        if buyer and buyer.company_id != instance.seller_id:
+            raise serializers.ValidationError({'buyer': 'Buyer must belong to the seller company.'})
+
         # Validate issue datetime
         issue_datetime = data.get('issue_datetime')
         if issue_datetime and issue_datetime > timezone.now():
@@ -222,3 +235,7 @@ class SecondInvoiceUpdateSerializer(serializers.ModelSerializer):
             )
         
         return value
+
+# Service-layer aliases used by the API and service modules.
+WriteSecondInvoiceSerializer = SecondInvoicePostSerializer
+EditSecondInvoiceSerializer = SecondInvoiceUpdateSerializer

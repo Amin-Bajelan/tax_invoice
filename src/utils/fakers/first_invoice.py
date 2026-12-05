@@ -1,28 +1,27 @@
 import factory
-from factory.django import DjangoModelFactory
-from faker import Faker
 from decimal import Decimal
-from uuid import uuid4
+from django.utils import timezone
+
 from src.apps.first_invoice.models.models import FirstInvoice
+from src.utils.fakers.company import CompanyFactory
+from src.utils.fakers.buyer import BuyerFactory
 
-fake = Faker()
 
-
-class FirstInvoiceFactory(DjangoModelFactory):
+class FirstInvoiceFactory(factory.django.DjangoModelFactory):
     class Meta:
         model = FirstInvoice
-        django_get_or_create = ['invoice_number']
-    
-    id = factory.LazyFunction(uuid4)
-    invoice_number = factory.Sequence(lambda n: f'INV-{n:06d}')
-    issue_datetime = factory.LazyFunction(lambda: fake.date_time_this_year())
-    payment_method = factory.Iterator(['cash', 'credit', 'mixed'])
-    cash_amount = factory.LazyAttribute(lambda o: Decimal('0.00'))
-    credit_amount = factory.LazyAttribute(lambda o: Decimal('0.00'))
-    tax_rate = factory.LazyAttribute(lambda o: Decimal(str(round(fake.random_number(digits=2), 2))))
-    tax_amount = factory.LazyAttribute(lambda o: Decimal('0.00'))
-    toll_amount = factory.LazyAttribute(lambda o: Decimal('0.00'))
-    total_amount = factory.LazyAttribute(lambda o: Decimal(str(round(fake.random_number(digits=7), 2))))
-    digital_signature = factory.LazyAttribute(lambda o: fake.text(max_nb_chars=100))
-    status = factory.Iterator(['draft', 'sent', 'accepted', 'rejected', 'cancelled'])
+
+    seller = factory.SubFactory(CompanyFactory)
+    buyer = factory.SubFactory(BuyerFactory)
+    invoice_number = factory.Sequence(lambda n: f"FIRST-{n:08d}")
+    issue_datetime = factory.LazyFunction(timezone.now)
+    payment_method = "cash"
+    cash_amount = Decimal("100.00")
+    credit_amount = Decimal("0.00")
+    tax_rate = Decimal("9.00")
+    tax_amount = Decimal("9.00")
+    toll_amount = Decimal("0.00")
+    total_amount = Decimal("109.00")
+    digital_signature = factory.Faker("sha256")
+    status = "draft"
     is_active = True

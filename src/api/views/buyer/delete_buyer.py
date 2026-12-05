@@ -1,6 +1,6 @@
 from django.utils.translation import gettext_lazy as _
 from rest_framework import status
-from rest_framework.permissions import IsAuthenticated
+from src.api.views.permissions import IsBuyerOwner
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -10,7 +10,7 @@ from src.static import ErrorEnum
 
 
 class DeleteBuyerAPIView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsBuyerOwner]
 
     def delete(self, request, *args, **kwargs):
         buyer_id = kwargs.get("id")

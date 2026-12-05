@@ -1,23 +1,19 @@
-# companies/factories.py
-
 import factory
 from django.utils import timezone
 
+from src.apps.company.models.models import Company
+from src.utils.fakers.user import UserFactory
+
 
 class CompanyFactory(factory.django.DjangoModelFactory):
-    """
-    Simple factory for creating Company instances for testing
-    """
-    
     class Meta:
-        model = "companies.Company"
-    owner = factory.SubFactory("authentication.factories.UserFactory")
+        model = Company
+
+    owner = factory.SubFactory(UserFactory)
     company_name = factory.Faker("company")
-    national_id = factory.Faker("numerify", text="###########")
-    economic_code = factory.Faker("numerify", text="############")
+    national_id = factory.Sequence(lambda n: f"{n % 10**11:011d}")
+    economic_code = factory.Sequence(lambda n: f"{n % 10**12:012d}")
     address = factory.Faker("address")
-    phone = factory.Faker("numerify", text="021########")
-    postal_code = factory.Faker("numerify", text="##########")
+    phone = factory.Sequence(lambda n: f"021{n % 10**8:08d}")
+    postal_code = factory.Sequence(lambda n: f"{n % 10**10:010d}")
     is_active = True
-    created_at = factory.LazyFunction(timezone.now)
-    updated_at = factory.LazyFunction(timezone.now)

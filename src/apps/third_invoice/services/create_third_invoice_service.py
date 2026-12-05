@@ -1,4 +1,4 @@
-from src.apps.third_invoice.serializer.third_invoice import WriteThirdInvoiceSerializer, ThirdInvoiceGetSerializer
+from src.apps.third_invoice.serializer.third_invoice import WriteThirdInvoiceSerializer, ThirdInvoiceSerializer
 from src.static import SerializerErrors
 
 
@@ -17,12 +17,12 @@ def create_third_invoice_service(data):
     invoice_data = None
 
     error_dict = SerializerErrors.ThirdInvoice.errors
-    serializer = WriteThirdInvoiceSerializer(data=data, partial=True)
+    serializer = WriteThirdInvoiceSerializer(data=data)
     
     if serializer.is_valid():
         instance = serializer.save()
         created = True
-        invoice_data = ThirdInvoiceGetSerializer(instance=instance, many=False).data
+        invoice_data = ThirdInvoiceSerializer(instance=instance, many=False).data
     else:
         errors = serializer.errors
         error_types = []

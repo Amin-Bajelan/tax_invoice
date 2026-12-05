@@ -3,7 +3,7 @@ from typing import Union, Optional
 from uuid import UUID
 
 
-def delete_first_invoice_service(first_invoice_id: UUID[UUID]):
-    deleteed = delete_first_invoice(first_invoice_id=first_invoice_id)
-    return deleteed
+def delete_first_invoice_service(first_invoice_id: UUID):
+    deleted = delete_first_invoice(first_invoice_id=first_invoice_id)
+    return deleted
 

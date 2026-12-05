@@ -2,7 +2,7 @@ from django.utils.translation import gettext_lazy as _
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
-from rest_framework.permissions import IsAuthenticated
+from src.api.views.permissions import IsBuyerOwner
 
 from src.apps.buyer.services.get_buyer import get_buyer_by_id_service
 from src.utils.exceptions import NotFoundException
@@ -14,7 +14,7 @@ class GetBuyerAPIView(APIView):
     Get specific buyer by id
     """
 
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsBuyerOwner]
 
     def get(self, request, *args, **kwargs):
         buyer_id = kwargs.get("id")

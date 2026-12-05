@@ -1,5 +1,5 @@
 from rest_framework import status
-from rest_framework.permissions import IsAuthenticated
+from src.api.views.permissions import IsCompanyOwner
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -7,10 +7,11 @@ from src.apps.company.services import update_company
 
 
 class UpdateCompanyAPIView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsCompanyOwner]
 
     def patch(self, request, *args, **kwargs):
         company_id = kwargs.get("id")
+
 
         data = request.data.copy()
 

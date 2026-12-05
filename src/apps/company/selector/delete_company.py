@@ -15,9 +15,10 @@ def delete_company(company_id: Union[str, UUID]) -> bool:
             return False
 
     try:
-        company = Company.objects.get(id=company_id)
+        company = Company.objects.get(is_active=True, id=company_id)
     except Company.DoesNotExist:
         return False
 
-    company.delete()
+    company.is_active = False
+    company.save(update_fields=["is_active", "updated_at"])
     return True

@@ -35,7 +35,7 @@ class FirstInvoice(models.Model):
 
     # Seller company
     seller = models.ForeignKey(
-        "companies.Company",
+        "company.Company",
         on_delete=models.PROTECT,
         related_name="first_invoices",
         verbose_name="seller company"
@@ -43,7 +43,7 @@ class FirstInvoice(models.Model):
 
     # Buyer
     buyer = models.ForeignKey(
-        "buyers.Buyer",
+        "buyer.Buyer",
         on_delete=models.PROTECT,
         related_name="first_invoices",
         verbose_name="buyer"

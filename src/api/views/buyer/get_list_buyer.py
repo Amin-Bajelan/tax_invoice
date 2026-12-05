@@ -2,7 +2,7 @@ from django.utils.translation import gettext_lazy as _
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
-from rest_framework.permissions import IsAuthenticated
+from src.api.views.permissions import IsBuyerOwner
 
 from src.apps.buyer.services.get_buyer import (
     get_list_buyers_by_company_id_service,
@@ -16,10 +16,10 @@ class GetBuyerListAPIView(APIView):
     Get list of buyers by company id
     """
 
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsBuyerOwner]
 
     def get(self, request, *args, **kwargs):
-        company_id = kwargs.get("company_id")
+        company_id = request.query_params.get("company_id") or kwargs.get("company_id")
 
         buyers = get_list_buyers_by_company_id_service(company_id)
 

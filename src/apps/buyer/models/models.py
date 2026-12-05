@@ -15,7 +15,7 @@ class Buyer(models.Model):
     )
     
     company = models.ForeignKey(
-        "companies.Company",
+        "company.Company",
         on_delete=models.CASCADE,
         related_name="buyers",
         verbose_name="company",

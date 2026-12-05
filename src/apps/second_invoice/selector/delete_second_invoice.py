@@ -15,8 +15,9 @@ def delete_second_invoice(second_invoice_id: Union[str, UUID]) -> bool:
             return False
 
     try:
-        second_invoice = SecondInvoice.objects.get(id=second_invoice_id)
-        second_invoice.delete()
+        second_invoice = SecondInvoice.objects.get(is_active=True, id=second_invoice_id)
+        second_invoice.is_active = False
+        second_invoice.save(update_fields=["is_active", "updated_at"])
         return True
     except SecondInvoice.DoesNotExist:
         return False

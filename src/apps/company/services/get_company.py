@@ -6,13 +6,13 @@ def get_company_by_id_service(company_id):
     company = get_company_by_id(company_id=company_id)
     if not company:
         return None
-    return CompanySerializer(instace=company, many=False).data
+    return CompanySerializer(instance=company, many=False).data
 
 
 def get_list_companyby_user_id_service(user_id):
     companys = get_user_companys_by_id(user_id=user_id)
     if not companys:
-        return None
+        return []
     return CompanySerializer(instance=companys, many=True).data
 
 

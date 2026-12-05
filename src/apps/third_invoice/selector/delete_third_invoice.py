@@ -13,8 +13,9 @@ def delete_third_invoice_by_id(third_invoice_id: Union[str, UUID]) -> Optional[b
             return False
     
     try:
-        my_object = ThirdInvoice.objects.get(id=third_invoice_id)
-        my_object.delete()  
+        my_object = ThirdInvoice.objects.get(is_active=True, id=third_invoice_id)
+        my_object.is_active = False
+        my_object.save(update_fields=["is_active", "updated_at"])  
         return True
     except ThirdInvoice.DoesNotExist:
         return False

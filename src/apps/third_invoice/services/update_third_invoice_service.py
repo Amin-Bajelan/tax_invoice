@@ -1,4 +1,4 @@
-from src.apps.third_invoice.serializer.third_invoice import WriteThirdInvoiceSerializer, ThirdInvoiceGetSerializer
+from src.apps.third_invoice.serializer.third_invoice import EditThirdInvoiceSerializer, ThirdInvoiceSerializer
 from src.apps.third_invoice.models.models import ThirdInvoice
 from src.static import SerializerErrors
 from django.shortcuts import get_object_or_404
@@ -20,10 +20,10 @@ def update_third_invoice_service(id, data):
     updated = False
     invoice_data = None
     
-    invoice = get_object_or_404(ThirdInvoice, id=id)
+    invoice = get_object_or_404(ThirdInvoice, id=id, is_active=True)
     
     error_dict = SerializerErrors.ThirdInvoice.errors
-    serializer = WriteThirdInvoiceSerializer(
+    serializer = EditThirdInvoiceSerializer(
         instance=invoice,
         data=data,
         partial=True,
@@ -32,7 +32,7 @@ def update_third_invoice_service(id, data):
     if serializer.is_valid():
         instance = serializer.save()
         updated = True
-        invoice_data = ThirdInvoiceGetSerializer(instance=instance, many=False).data
+        invoice_data = ThirdInvoiceSerializer(instance=instance, many=False).data
     else:
         errors = serializer.errors
         error_types = []

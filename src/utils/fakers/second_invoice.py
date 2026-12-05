@@ -1,24 +1,24 @@
 import factory
-from factory.django import DjangoModelFactory
-from faker import Faker
 from decimal import Decimal
-from uuid import uuid4
+from django.utils import timezone
+
 from src.apps.second_invoice.models.models import SecondInvoice
+from src.utils.fakers.company import CompanyFactory
+from src.utils.fakers.buyer import BuyerFactory
 
-fake = Faker()
 
-class SecondInvoiceFactory(DjangoModelFactory):
+class SecondInvoiceFactory(factory.django.DjangoModelFactory):
     class Meta:
         model = SecondInvoice
-        django_get_or_create = ['invoice_number']
-    
-    id = factory.LazyFunction(uuid4)
-    invoice_number = factory.Sequence(lambda n: f'SINV-{n:06d}')
-    issue_datetime = factory.LazyFunction(lambda: fake.date_time_this_year())
-    payment_method = factory.Iterator(['cash', 'credit', 'mixed'])
-    tax_rate = factory.LazyAttribute(lambda o: Decimal(str(round(fake.random_number(digits=2), 2))))
-    tax_amount = factory.LazyAttribute(lambda o: Decimal('0.00'))
-    total_amount = factory.LazyAttribute(lambda o: Decimal(str(round(fake.random_number(digits=7), 2))))
-    digital_signature = factory.LazyAttribute(lambda o: fake.text(max_nb_chars=100))
-    status = factory.Iterator(['draft', 'sent', 'accepted', 'rejected', 'cancelled'])
+
+    seller = factory.SubFactory(CompanyFactory)
+    buyer = factory.SubFactory(BuyerFactory)
+    invoice_number = factory.Sequence(lambda n: f"SECOND-{n:08d}")
+    issue_datetime = factory.LazyFunction(timezone.now)
+    payment_method = "cash"
+    tax_rate = Decimal("9.00")
+    tax_amount = Decimal("9.00")
+    total_amount = Decimal("109.00")
+    digital_signature = factory.Faker("sha256")
+    status = "draft"
     is_active = True

@@ -11,7 +11,7 @@ def create_company_service(data):
     company_data = None
 
     error_dict = SerializerErrors.CreateCompany.errors
-    serializer = WriteCompanySerializer(data=data, partial=True)
+    serializer = WriteCompanySerializer(data=data)
     
     if serializer.is_valid():
         instance = serializer.save()

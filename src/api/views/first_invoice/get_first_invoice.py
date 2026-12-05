@@ -1,6 +1,6 @@
 from django.utils.translation import gettext_lazy as _
 from rest_framework import status
-from rest_framework.permissions import IsAuthenticated
+from src.api.views.permissions import IsFirstInvoiceOwner
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -12,10 +12,11 @@ from src.utils.exceptions import NotFoundException
 
 
 class GetFirstInvoiceAPIView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsFirstInvoiceOwner]
 
     def get(self, request, *args, **kwargs):
         invoice_id = kwargs.get("id")
+
 
         invoice = get_first_invoice_by_id_service(
             invoice_id

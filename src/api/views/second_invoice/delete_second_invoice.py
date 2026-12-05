@@ -1,6 +1,6 @@
 from django.utils.translation import gettext_lazy as _
 from rest_framework import status
-from rest_framework.permissions import IsAuthenticated
+from src.api.views.permissions import IsSecondInvoiceOwner
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -12,10 +12,11 @@ from src.utils.exceptions import NotFoundException
 
 
 class DeleteSecondInvoiceAPIView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsSecondInvoiceOwner]
 
     def delete(self, request, *args, **kwargs):
         second_invoice_id = kwargs.get("id")
+
 
         deleted = delete_second_invoice_service(
             second_invoice_id,

@@ -27,13 +27,13 @@ class SecondInvoice(models.Model):
     )
 
     seller = models.ForeignKey(
-        "companies.Company",
+        "company.Company",
         on_delete=models.PROTECT,
         related_name="second_invoices"
     )
 
     buyer = models.ForeignKey(
-        "buyers.Buyer",
+        "buyer.Buyer",
         on_delete=models.SET_NULL,
         null=True,
         blank=True,

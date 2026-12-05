@@ -1,5 +1,5 @@
 from rest_framework import status
-from rest_framework.permissions import IsAuthenticated
+from src.api.views.permissions import IsSecondInvoiceOwner
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -9,10 +9,11 @@ from src.apps.second_invoice.services.update_second_invoice_service import (
 
 
 class UpdateSecondInvoiceAPIView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsSecondInvoiceOwner]
 
     def patch(self, request, *args, **kwargs):
         second_invoice_id = kwargs.get("id")
+
 
         data = request.data.copy()
 

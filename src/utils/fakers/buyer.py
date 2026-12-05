@@ -1,23 +1,19 @@
-# buyers/factories.py
-
 import factory
 from django.utils import timezone
 
+from src.apps.buyer.models.models import Buyer
+from src.utils.fakers.company import CompanyFactory
+
 
 class BuyerFactory(factory.django.DjangoModelFactory):
-    """
-    Simple factory for creating Buyer instances for testing
-    """
-    
     class Meta:
-        model = "buyers.Buyer"
-    company = factory.SubFactory("companies.factories.CompanyFactory")
+        model = Buyer
+
+    company = factory.SubFactory(CompanyFactory)
     name = factory.Faker("name")
-    national_id = factory.Faker("numerify", text="###########")  
-    economic_code = factory.Faker("numerify", text="############") 
+    national_id = factory.Sequence(lambda n: f"{n % 10**11:011d}")
+    economic_code = factory.Sequence(lambda n: f"{n % 10**12:012d}")
     address = factory.Faker("address")
-    phone = factory.Faker("numerify", text="09#########")
-    postal_code = factory.Faker("numerify", text="##########") 
+    phone = factory.Sequence(lambda n: f"09{n % 10**9:09d}")
+    postal_code = factory.Sequence(lambda n: f"{n % 10**10:010d}")
     is_active = True
-    created_at = factory.LazyFunction(timezone.now)
-    updated_at = factory.LazyFunction(timezone.now)
